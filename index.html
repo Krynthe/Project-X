@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[HUN] PROJECT - X | Szerverválasztó</title>
+  <title>[HUN] PROJECT - X | Krynthe</title>
   <style>
     :root {
       --bg-main: #07090a;
@@ -63,7 +63,7 @@
       box-shadow: 0 0 10px var(--accent-green);
     }
 
-    .server-tabs {
+    .top-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
@@ -73,7 +73,7 @@
       background: var(--bg-card);
       color: var(--text-muted);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 6px;
       font-family: inherit;
       font-size: 0.85rem;
@@ -87,15 +87,8 @@
       border-color: var(--text-muted);
     }
 
-    .tab-btn.active[data-target="scp"] {
-      background: rgba(230, 46, 61, 0.15);
-      color: #fff;
-      border-color: var(--accent-red);
-      box-shadow: 0 0 12px rgba(230, 46, 61, 0.25);
-    }
-
-    .tab-btn.active[data-target="mc"] {
-      background: rgba(25, 230, 140, 0.15);
+    .tab-btn.active {
+      background: rgba(25, 230, 140, 0.14);
       color: #fff;
       border-color: var(--accent-green);
       box-shadow: 0 0 12px rgba(25, 230, 140, 0.2);
@@ -109,10 +102,18 @@
       flex: 1;
     }
 
-    /* KEZDŐ SZERVERVÁLASZTÓ KÉPERNYŐ */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* SZERVERVÁLASZTÓ KÉPERNYŐ */
     .selector-screen {
       max-width: 680px;
-      margin: 2.5rem auto;
+      margin: 2rem auto;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -184,15 +185,7 @@
       font-weight: 700;
     }
 
-    /* SZERVER NÉZETEK */
-    .server-view {
-      display: none;
-    }
-
-    .server-view.active {
-      display: block;
-    }
-
+    /* KÁRTYÁK ÉS NÉZETEK */
     .hero, .card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -205,8 +198,13 @@
       border-left: 4px solid var(--accent-red);
     }
 
-    .hero.mc-theme {
+    .hero.green-theme {
       border-left-color: var(--accent-green);
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+      margin-bottom: 0.5rem;
     }
 
     h2 {
@@ -260,10 +258,6 @@
       min-height: 1.2rem;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -275,50 +269,86 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" id="homeBrand" title="Vissza a szerverválasztóhoz">
+    <div class="brand" id="homeBrand" title="Vissza a választóhoz">
       <span class="status-dot"></span>
       <span>[HUN] PROJECT - X</span>
     </div>
 
-    <nav class="server-tabs" aria-label="Szerverek">
-      <button class="tab-btn" type="button" data-target="selector">📋 Választó</button>
-      <button class="tab-btn" type="button" data-target="scp">🔴 SCP:SL</button>
-      <button class="tab-btn" type="button" data-target="mc">🟢 Minecraft</button>
-      <!-- Új szerverhez csak másolj ide egy új gombot, pl.:
-      <button class="tab-btn" type="button" data-target="uj">⚙️ Új Szerver</button>
-      -->
+    <!-- Jobb felső sarok: csak Választó, Rólam és Infó -->
+    <nav class="top-tabs" aria-label="Főmenü">
+      <button class="tab-btn active" type="button" data-target="selector">📋 Választó</button>
+      <button class="tab-btn" type="button" data-target="rolam">👤 Rólam</button>
+      <button class="tab-btn" type="button" data-target="info">ℹ️ Infó</button>
     </nav>
   </header>
 
   <main class="container">
     <!-- 0. MEGNYITÁSKORI SZERVERVÁLASZTÓ -->
-    <section class="selector-screen" id="view-selector">
-      <h1>Melyik játékszerver érdekel?</h1>
-      <p class="selector-sub">Válassz a listából a szerver adataihoz és szabályzatához:</p>
+    <div class="page-view active" id="view-selector">
+      <section class="selector-screen">
+        <h1>Melyik játékszerver érdekel?</h1>
+        <p class="selector-sub">Válassz a listából:</p>
 
-      <div class="server-list">
-        <button class="server-choice" type="button" data-target="scp">
-          <div>
-            <span class="choice-title">🔴 [HUN] PROJECT - X - Broken Reality (SCP:SL)</span>
-            <span class="choice-desc">Egyedi EXILED pluginos SCP: Secret Laboratory szerver</span>
-          </div>
-          <span class="choice-arrow">→</span>
-        </button>
+        <div class="server-list">
+          <button class="server-choice" type="button" data-target="scp">
+            <div>
+              <span class="choice-title">🔴 [HUN] PROJECT - X - Broken Reality (SCP:SL)</span>
+              <span class="choice-desc">Egyedi EXILED pluginos SCP: Secret Laboratory szerver</span>
+            </div>
+            <span class="choice-arrow">→</span>
+          </button>
 
-        <button class="server-choice" type="button" data-target="mc">
-          <div>
-            <span class="choice-title">🟢 PROJECT - X // Minecraft</span>
-            <span class="choice-desc">Közösségi Minecraft szerver</span>
-          </div>
-          <span class="choice-arrow">→</span>
-        </button>
+          <button class="server-choice" type="button" data-target="mc">
+            <div>
+              <span class="choice-title">🟢 PROJECT - X // Minecraft</span>
+              <span class="choice-desc">Közösségi Minecraft szerver</span>
+            </div>
+            <span class="choice-arrow">→</span>
+          </button>
 
-        <!-- Ha később lesz 3. szervered, csak másolj ide egy új <button class="server-choice" data-target="uj">...</button> elemet -->
-      </div>
-    </section>
+          <!-- Későbbi új szerverhez csak másolj ide egy új <button class="server-choice" data-target="uj">...</button> gombot -->
+        </div>
+      </section>
+    </div>
 
-    <!-- 1. SCP:SL OLDAL -->
-    <div class="server-view" id="view-scp">
+    <!-- 1. RÓLAM FÜL -->
+    <div class="page-view" id="view-rolam">
+      <section class="hero green-theme">
+        <h1>Krynthe</h1>
+        <p><!-- IDE ÍRHATSZ MAGADRÓL RÖVIDEN --></p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
+            💬 Discord
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>// Projektek &amp; Fejlesztések</h2>
+        <p><!-- IDE ÍRHATOD A PLUGINJAIDAT, PROGRAMOZÁSI PROJEKTJEIDET --></p>
+      </section>
+    </div>
+
+    <!-- 2. INFÓ FÜL -->
+    <div class="page-view" id="view-info">
+      <section class="hero green-theme">
+        <h1>// Rendszer &amp; Közösségi Infó</h1>
+        <p><!-- IDE JÖHETNEK AZ ÁLTALÁNOS INFORMÁCIÓK, ELÉRHETŐSÉGEK --></p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
+            💬 Discord csatlakozás
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>// Tudnivalók</h2>
+        <p><!-- IDE ÍRHATSZ EGYÉB TUDNIVALÓKAT --></p>
+      </section>
+    </div>
+
+    <!-- 3. SCP:SL SZERVER OLDALA (A Választóból nyílik) -->
+    <div class="page-view" id="view-scp">
       <section class="hero">
         <h1>PROJECT - X // BROKEN REALITY</h1>
         <p><!-- IDE ÍRD AZ SCP SZERVER RÖVID LEÍRÁSÁT --></p>
@@ -329,6 +359,7 @@
           <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
             💬 Discord
           </a>
+          <button class="btn btn-ghost back-selector" type="button">← Vissza</button>
         </div>
         <div class="toast"></div>
       </section>
@@ -344,9 +375,9 @@
       </section>
     </div>
 
-    <!-- 2. MINECRAFT OLDAL -->
-    <div class="server-view" id="view-mc">
-      <section class="hero mc-theme">
+    <!-- 4. MINECRAFT SZERVER OLDALA (A Választóból nyílik) -->
+    <div class="page-view" id="view-mc">
+      <section class="hero green-theme">
         <h1>PROJECT - X // MINECRAFT</h1>
         <p><!-- IDE ÍRD A MINECRAFT SZERVER RÖVID LEÍRÁSÁT --></p>
         <div class="actions">
@@ -356,6 +387,7 @@
           <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
             💬 Discord
           </a>
+          <button class="btn btn-ghost back-selector" type="button">← Vissza</button>
         </div>
         <div class="toast"></div>
       </section>
@@ -373,51 +405,45 @@
   </main>
 
   <footer>
-    [HUN] PROJECT - X • Közösségi Szerverhálózat
+    [HUN] PROJECT - X • Krynthe
   </footer>
 
   <script>
-    const selectorScreen = document.getElementById("view-selector");
-    const serverViews = document.querySelectorAll(".server-view");
+    const pageViews = document.querySelectorAll(".page-view");
     const tabButtons = document.querySelectorAll(".tab-btn");
     const choiceButtons = document.querySelectorAll(".server-choice");
+    const backButtons = document.querySelectorAll(".back-selector");
     const homeBrand = document.getElementById("homeBrand");
 
     function openView(target) {
-      // Minden nézet és gomb alaphelyzetbe állítása
-      selectorScreen.classList.add("hidden");
-      serverViews.forEach((v) => v.classList.remove("active"));
+      pageViews.forEach((v) => v.classList.remove("active"));
       tabButtons.forEach((b) => b.classList.remove("active"));
 
-      if (target === "selector") {
-        selectorScreen.classList.remove("hidden");
-      } else {
-        const activeView = document.getElementById(`view-${target}`);
-        if (activeView) activeView.classList.add("active");
-      }
+      const activeView = document.getElementById(`view-${target}`);
+      if (activeView) activeView.classList.add("active");
 
       const activeTab = document.querySelector(`.tab-btn[data-target="${target}"]`);
       if (activeTab) activeTab.classList.add("active");
     }
 
-    // Kezdő választó kártyák kattintása
-    choiceButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openView(btn.getAttribute("data-target"));
-      });
-    });
-
-    // Jobb felső fülek kattintása
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         openView(btn.getAttribute("data-target"));
       });
     });
 
-    // Bal felső logó visszavisz a választóhoz
+    choiceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openView(btn.getAttribute("data-target"));
+      });
+    });
+
+    backButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openView("selector"));
+    });
+
     homeBrand.addEventListener("click", () => openView("selector"));
 
-    // Másolás gombok
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.getAttribute("data-copy");
