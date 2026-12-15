@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[HUN] PROJECT - X - Broken Reality | SCP:SL Szerver</title>
+  <style>
+    :root {
+      --bg-main: #07090a;
+      --bg-panel: #0d1113;
+      --bg-card: #12171a;
+      --border: #1e282d;
+      --text-main: #e6ecee;
+      --text-muted: #8b989e;
+      --accent-red: #e62e3d;
+      --accent-green: #19e68c;
+      --glow-red: rgba(230, 46, 61, 0.25);
+      --glow-green: rgba(25, 230, 140, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: "Consolas", "JetBrains Mono", "Courier New", monospace;
+      line-height: 1.6;
+      background-image:
+        linear-gradient(rgba(25, 230, 140, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 230, 140, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .topbar {
+      background: rgba(10, 14, 16, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-green);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(230, 46, 61, 0.08), rgba(13, 17, 19, 0.96) 55%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 8px;
+      padding: 2.2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .badge-red {
+      color: var(--accent-red);
+      border-color: rgba(230, 46, 61, 0.45);
+      background: rgba(230, 46, 61, 0.1);
+    }
+
+    .badge-green {
+      color: var(--accent-green);
+      border-color: rgba(25, 230, 140, 0.45);
+      background: rgba(25, 230, 140, 0.1);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 0 18px var(--glow-red);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent-green);
+      border-color: rgba(25, 230, 140, 0.45);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(25, 230, 140, 0.1);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.55rem;
+      color: var(--accent-green);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title span {
+      color: var(--accent-red);
+    }
+
+    .unit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .unit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem;
+    }
+
+    .unit-card strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .unit-card small {
+      color: var(--text-muted);
+    }
+
+    .rules-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .rules-box ol {
+      padding-left: 1.3rem;
+      color: var(--text-muted);
+    }
+
+    .rules-box li {
+      margin-bottom: 0.55rem;
+    }
+
+    .cassie-box {
+      background: #090d0f;
+      border: 1px solid rgba(25, 230, 140, 0.35);
+      border-radius: 8px;
+      padding: 1.3rem;
+      box-shadow: 0 0 24px var(--glow-green);
+    }
+
+    .cassie-log {
+      color: var(--accent-green);
+      font-size: 0.92rem;
+      min-height: 2.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .toast {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--accent-green);
+      min-height: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="status-dot" title="Szerver aktív"></span>
+      <span>[HUN] PROJECT - X - BROKEN REALITY</span>
+    </div>
+    <nav>
+      <a href="#info">Áttekintés</a>
+      <a href="#units">Egységek</a>
+      <a href="#cassie">C.A.S.S.I.E.</a>
+      <a href="#rules">Szabályzat</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="info">
+      <div class="badge-row">
+        <span class="badge badge-red">SCP: Secret Laboratory</span>
+        <span class="badge badge-green">EXILED Egyedi Pluginok</span>
+        <span class="badge badge-green">Magyar Közösség</span>
+      </div>
+      <h1>PROJECT - X // BROKEN REALITY</h1>
+      <p>
+        Egyedi C# EXILED pluginokkal bővített magyar SCP:SL létesítmény, ahol a valóság határai
+        megrepednek, a konténment zónák kiszámíthatatlanok, és minden kör új taktikai helyzetet hoz.
+      </p>
+      <div class="actions">
+        <button class="btn btn-primary" id="copyServerBtn" type="button">
+          📋 Szervernév másolása
+        </button>
+        <a class="btn btn-ghost" href="#rules">
+          🛡️ Szabályzat megtekintése
+        </a>
+      </div>
+      <div class="toast" id="copyToast" aria-live="polite"></div>
+    </section>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>⚙️ Egyedi EXILED Rendszerek</h3>
+        <p>Saját fejlesztésű C# pluginok, egyedi események és balanszolt mechanikák a pörgős, mégis kiszámíthatatlan meccsekért.</p>
+      </div>
+      <div class="card">
+        <h3>☢️ Tört Valóság Mechanika</h3>
+        <p>Feszült létesítményi hangulat, váratlan beavatkozások és dinamikus kördinamika a D-osztálytól az MTF rajtaütésig.</p>
+      </div>
+      <div class="card">
+        <h3>🎧 Taktikus &amp; Közösségi Játék</h3>
+        <p>Kommunikációra, jó pozicionálásra és tiszta játékra épülő magyar szerverkörnyezet kezdőknek és rutinos játékosoknak.</p>
+      </div>
+    </div>
+
+    <section id="units">
+      <h2 class="section-title"><span>//</span> Létesítményi erők és frakciók</h2>
+      <div class="unit-list">
+        <div class="unit-card">
+          <strong>MTF Epsilon-11 („Nine-Tailed Fox”)</strong>
+          <small>Gyorsreagálású behatoló egység a létesítmény biztosítására és az SCP-k visszafogására.</small>
+        </div>
+        <div class="unit-card">
+          <strong>MTF Alpha-1 („Red Right Hand”)</strong>
+          <small>Kiemelt biztonsági és parancsnoki műveletekre specializált elit alakulati hangulat.</small>
+        </div>
+        <div class="unit-card">
+          <strong>O5 Parancsnokság &amp; Kutatók</strong>
+          <small>Magas szintű jogosultságok, kísérleti tárgyak és kulcsfontosságú létesítményi döntések.</small>
+        </div>
+        <div class="unit-card">
+          <strong>D-osztály &amp; Chaos Insurgency</strong>
+          <small>Kitörés, szabotázs és káosz a létesítmény mélyéről a felszínig.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="cassie">
+      <h2 class="section-title"><span>//</span> C.A.S.S.I.E. létesítményi riasztószimulátor</h2>
+      <div class="cassie-box">
+        <div class="cassie-log" id="cassieOutput">
+          C.A.S.S.I.E. készenléti állapotban. Nyomj egy gombot a riasztási üzenet teszteléséhez.
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" data-alert="FIGYELEM: Többszörös konténment-anomália észlelve a létesítményben. Minden egység készültségben.">
+            🚨 Konténment riasztás
+          </button>
+          <button class="btn btn-ghost" type="button" data-alert="MEGERŐSÍTVE: Mobil Task Force egység lépett be a létesítménybe. Biztosítsátok a kulcszónákat.">
+            🛡️ MTF bevonulás
+          </button>
+          <button class="btn btn-ghost" type="button" data-alert="RENDSZERÜZENET: Valóságtörés detektálva a PROJECT - X szektorban. Maradjatok éberek.">
+            ☢️ Broken Reality jelzés
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2 class="section-title"><span>//</span> Alapvető szerverszabályok</h2>
+      <div class="rules-box">
+        <ol>
+          <li><strong>Tisztelet és fair play:</strong> Tilalom alatt áll a zaklatás, a gyűlöletbeszéd és a toxikus viselkedés.</li>
+          <li><strong>Nincs csalás vagy exploit:</strong> Külső segédeszközök, bugkihasználás és szándékos szabotázs azonnali szankciót von maga után.</li>
+          <li><strong>Csapatmunka és kommunikáció:</strong> Használd érthetően a hang- és szöveges kommunikációt, és ne húzd indokolatlanul a kört.</li>
+          <li><strong>Adminisztrátori döntések:</strong> Az üzemeltetők és moderátorok utasításait minden körülmények között tartsd tiszteletben.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>[HUN] PROJECT - X - Broken Reality • SCP: Secret Laboratory Közösségi Oldal</p>
+  </footer>
+
+  <script>
+    const serverName = "[HUN] PROJECT - X - Broken Reality";
+    const copyBtn = document.getElementById("copyServerBtn");
+    const copyToast = document.getElementById("copyToast");
+    const cassieOutput = document.getElementById("cassieOutput");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(serverName);
+        copyToast.textContent = `✅ Kimásolva a vágólapra: ${serverName}`;
+      } catch {
+        copyToast.textContent = `ℹ️ Szervernév: ${serverName}`;
+      }
+    });
+
+    document.querySelectorAll("[data-alert]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const message = btn.getAttribute("data-alert");
+        const now = new Date().toLocaleTimeString("hu-HU");
+        cassieOutput.textContent = `[${now}] ${message}`;
+      });
+    });
+  </script>
+</body>
+</html>
