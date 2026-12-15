@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[HUN] PROJECT - X - Broken Reality</title>
+  <title>[HUN] PROJECT - X | Szerverhálózat</title>
   <style>
     :root {
       --bg-main: #07090a;
@@ -58,25 +58,56 @@
       box-shadow: 0 0 10px var(--accent-green);
     }
 
-    nav {
+    /* Jobb felső szerverváltó fülek */
+    .server-tabs {
       display: flex;
-      gap: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
-    nav a {
+    .tab-btn {
+      background: #12171a;
       color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    nav a:hover {
-      color: var(--accent-green);
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: rgba(230, 46, 61, 0.15);
+      color: #fff;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 12px rgba(230, 46, 61, 0.25);
+    }
+
+    .tab-btn.active[data-target="mc"] {
+      background: rgba(25, 230, 140, 0.15);
+      border-color: var(--accent-green);
+      box-shadow: 0 0 12px rgba(25, 230, 140, 0.2);
     }
 
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
+    }
+
+    .server-view {
+      display: none;
+    }
+
+    .server-view.active {
+      display: block;
     }
 
     .hero, .card {
@@ -89,6 +120,10 @@
 
     .hero {
       border-left: 4px solid var(--accent-red);
+    }
+
+    .hero.mc-theme {
+      border-left-color: var(--accent-green);
     }
 
     h1 {
@@ -129,6 +164,11 @@
       color: #fff;
     }
 
+    .btn-green {
+      background: var(--accent-green);
+      color: #07090a;
+    }
+
     .btn-ghost {
       background: transparent;
       color: var(--accent-green);
@@ -154,53 +194,108 @@
   <header class="topbar">
     <div class="brand">
       <span class="status-dot"></span>
-      <span>[HUN] PROJECT - X - BROKEN REALITY</span>
+      <span>[HUN] PROJECT - X</span>
     </div>
-    <nav>
-      <a href="#info">Főoldal</a>
-      <a href="#tartalom">Infók</a>
-      <a href="#szabalyok">Szabályok</a>
+
+    <!-- Jobb felső szerver fülek -->
+    <nav class="server-tabs" aria-label="Szerverek">
+      <button class="tab-btn active" type="button" data-target="scp">🔴 SCP:SL</button>
+      <button class="tab-btn" type="button" data-target="mc">🟢 Minecraft</button>
+      <!-- Új szerverhez csak másolj ide egy új gombot, pl.:
+      <button class="tab-btn" type="button" data-target="uj">⚙️ Új Szerver</button>
+      -->
     </nav>
   </header>
 
   <main class="container">
-    <section class="hero" id="info">
-      <h1>PROJECT - X // BROKEN REALITY</h1>
-      <p><!-- IDE ÍRD A RÖVID LEÍRÁST --></p>
-      <div class="actions">
-        <button class="btn btn-primary" id="copyServerBtn" type="button">📋 Szervernév másolása</button>
-        <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">💬 Discord</a>
-      </div>
-      <div class="toast" id="copyToast"></div>
-    </section>
+    <!-- 1. SCP:SL OLDAL -->
+    <div class="server-view active" id="view-scp">
+      <section class="hero">
+        <h1>PROJECT - X // BROKEN REALITY</h1>
+        <p><!-- IDE ÍRD AZ SCP SZERVER RÖVID LEÍRÁSÁT --></p>
+        <div class="actions">
+          <button class="btn btn-primary copy-btn" type="button" data-copy="[HUN] PROJECT - X - Broken Reality">
+            📋 Szervernév másolása
+          </button>
+          <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
+            💬 Discord
+          </a>
+        </div>
+        <div class="toast"></div>
+      </section>
 
-    <section class="card" id="tartalom">
-      <h2>// Információk</h2>
-      <p><!-- IDE ÍRHATOD A SZERVER INFÓKAT, PLUGINOKAT VAGY ÚJDONSÁGOKAT --></p>
-    </section>
+      <section class="card">
+        <h2>// Információk</h2>
+        <p><!-- IDE JÖNNEK AZ SCP INFÓK / PLUGINOK --></p>
+      </section>
 
-    <section class="card" id="szabalyok">
-      <h2>// Szabályzat</h2>
-      <p><!-- IDE JÖHETNEK A RÖVID SZABÁLYOK --></p>
-    </section>
+      <section class="card">
+        <h2>// Szabályzat</h2>
+        <p><!-- IDE JÖNNEK AZ SCP SZABÁLYOK --></p>
+      </section>
+    </div>
+
+    <!-- 2. MINECRAFT OLDAL -->
+    <div class="server-view" id="view-mc">
+      <section class="hero mc-theme">
+        <h1>PROJECT - X // MINECRAFT</h1>
+        <p><!-- IDE ÍRD A MINECRAFT SZERVER RÖVID LEÍRÁSÁT --></p>
+        <div class="actions">
+          <button class="btn btn-green copy-btn" type="button" data-copy="IDE_A_MC_IP_CIM">
+            📋 Szerver IP másolása
+          </button>
+          <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
+            💬 Discord
+          </a>
+        </div>
+        <div class="toast"></div>
+      </section>
+
+      <section class="card">
+        <h2>// Szerver infók &amp; Verzió</h2>
+        <p><!-- IDE JÖN A VERZIÓ, MODPACK VAGY TUDNIVALÓK --></p>
+      </section>
+
+      <section class="card">
+        <h2>// Szabályzat</h2>
+        <p><!-- IDE JÖNNEK A MINECRAFT SZABÁLYOK --></p>
+      </section>
+    </div>
   </main>
 
   <footer>
-    [HUN] PROJECT - X - Broken Reality
+    [HUN] PROJECT - X • Közösségi Szerverhálózat
   </footer>
 
   <script>
-    const serverName = "[HUN] PROJECT - X - Broken Reality";
-    const copyBtn = document.getElementById("copyServerBtn");
-    const copyToast = document.getElementById("copyToast");
+    // Fülek közötti váltás
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const serverViews = document.querySelectorAll(".server-view");
 
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(serverName);
-        copyToast.textContent = `✅ Kimásolva: ${serverName}`;
-      } catch {
-        copyToast.textContent = `ℹ️ ${serverName}`;
-      }
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        serverViews.forEach((v) => v.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(`view-${target}`).classList.add("active");
+      });
+    });
+
+    // Másolás gombok (SCP név / MC IP)
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        const toast = btn.closest(".hero").querySelector(".toast");
+        try {
+          await navigator.clipboard.writeText(text);
+          toast.textContent = `✅ Kimásolva: ${text}`;
+        } catch {
+          toast.textContent = `ℹ️ ${text}`;
+        }
+      });
     });
   </script>
 </body>
