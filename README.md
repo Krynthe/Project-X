@@ -1,2 +1,2 @@
-# Project-X
-SCP:SL weboldal
+# Játék Szerverek
+gyűjtő oldala
