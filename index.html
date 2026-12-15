@@ -215,7 +215,51 @@
 
     p {
       color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .trait-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
       margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      background: var(--bg-card);
+      border: 1px solid rgba(25, 230, 140, 0.35);
+      color: var(--accent-green);
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .spec-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-green);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     .actions {
@@ -274,7 +318,6 @@
       <span>[HUN] PROJECT - X</span>
     </div>
 
-    <!-- Jobb felső sarok: csak Választó, Rólam és Infó -->
     <nav class="top-tabs" aria-label="Főmenü">
       <button class="tab-btn active" type="button" data-target="selector">📋 Választó</button>
       <button class="tab-btn" type="button" data-target="rolam">👤 Rólam</button>
@@ -305,8 +348,6 @@
             </div>
             <span class="choice-arrow">→</span>
           </button>
-
-          <!-- Későbbi új szerverhez csak másolj ide egy új <button class="server-choice" data-target="uj">...</button> gombot -->
         </div>
       </section>
     </div>
@@ -315,11 +356,53 @@
     <div class="page-view" id="view-rolam">
       <section class="hero green-theme">
         <h1>Krynthe</h1>
-        <p><!-- IDE ÍRHATSZ MAGADRÓL RÖVIDEN --></p>
+        <div class="trait-tags">
+          <span class="tag">🚀 Szabadúszó</span>
+          <span class="tag">🧠 Autodidakta</span>
+          <span class="tag">⚙️ Technológiai érdeklődés</span>
+        </div>
+        <p>
+          Hivatalos informatikai képesítéssel nem rendelkezem, minden tudásomat saját kíváncsiságból,
+          kísérletezéssel és gyakorlati projekteken keresztül szereztem meg. Szabadúszóként a saját
+          tempómban építek szervereket, egyedi pluginokat és különféle szoftveres megoldásokat —
+          folyamatosan követem a technológiai fejlődést, és szeretem a határokat feszegetni, hogy
+          mindig valami újat hozzak létre.
+        </p>
         <div class="actions">
           <a class="btn btn-ghost" href="https://discord.gg/IDE_A_KODOD" target="_blank" rel="noopener noreferrer">
             💬 Discord
           </a>
+        </div>
+      </section>
+
+      <!-- KONFIGURÁCIÓ TÉGLALAP -->
+      <section class="card">
+        <h2>// Konfiguráció &amp; Setup</h2>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">Processzor (CPU)</span>
+            <span class="spec-value">AMD Ryzen 5 5500</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Videókártya (GPU)</span>
+            <span class="spec-value">ASRock RX 5600 XT 6GB</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Memória (RAM)</span>
+            <span class="spec-value">16 GB DDR4 3200 MHz</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Alaplap</span>
+            <span class="spec-value">Gigabyte A520M-K V2</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Tápegység (PSU)</span>
+            <span class="spec-value">Thermaltake 750W 80+ Bronze</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Monitor</span>
+            <span class="spec-value">Acer Nitro 180 Hz (1080p)</span>
+          </div>
         </div>
       </section>
 
@@ -347,7 +430,7 @@
       </section>
     </div>
 
-    <!-- 3. SCP:SL SZERVER OLDALA (A Választóból nyílik) -->
+    <!-- 3. SCP:SL SZERVER OLDALA -->
     <div class="page-view" id="view-scp">
       <section class="hero">
         <h1>PROJECT - X // BROKEN REALITY</h1>
@@ -375,7 +458,7 @@
       </section>
     </div>
 
-    <!-- 4. MINECRAFT SZERVER OLDALA (A Választóból nyílik) -->
+    <!-- 4. MINECRAFT SZERVER OLDALA -->
     <div class="page-view" id="view-mc">
       <section class="hero green-theme">
         <h1>PROJECT - X // MINECRAFT</h1>
